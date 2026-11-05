@@ -15,6 +15,16 @@ $currUser = current_user();
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= $pageTitle ?></title>
+
+  <!-- PWA & Mobile Web App Meta -->
+  <link rel="manifest" href="<?= ROOT_PATH ?>/manifest.json">
+  <meta name="theme-color" content="#ff6600">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="OrderGo">
+  <link rel="icon" type="image/png" href="<?= ROOT_PATH ?>/assets/icons/favicon.png">
+  <link rel="apple-touch-icon" href="<?= ROOT_PATH ?>/assets/icons/icon-192.png">
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,7 +46,7 @@ $currUser = current_user();
   <!-- Lucide Icons CDN -->
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Dark Theme & Global API URL Initialization -->
+  <!-- PWA & Theme Initialization -->
   <script>
     (function() {
       const savedTheme = localStorage.getItem('ordergo_theme') || 'light';
@@ -51,7 +61,24 @@ $currUser = current_user();
       const clean = endpoint.replace(/^\/?api\//, '').replace(/^\//, '');
       return root + '/api/' + clean;
     }
+
+    // Capture PWA beforeinstallprompt event immediately at head
+    window.deferredOrderGoPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      window.deferredOrderGoPrompt = e;
+      window.dispatchEvent(new Event('ordergo:installready'));
+    });
+
+    // Register Service Worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register(window.ORDERGO_ROOT_PATH + '/sw.js', { scope: window.ORDERGO_ROOT_PATH + '/' })
+          .catch((err) => console.warn('ServiceWorker registration:', err));
+      });
+    }
   </script>
+  <script src="<?= ROOT_PATH ?>/assets/js/pwa-install.js" defer></script>
 </head>
 <body>
 <?php require __DIR__ . '/navbar.php'; ?>

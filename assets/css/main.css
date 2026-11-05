@@ -793,3 +793,80 @@ input, select, textarea, button {
     font-size: 1.2rem;
   }
 }
+
+/* ==========================================================================
+   OrderGo PWA Native Install Buttons
+   ========================================================================== */
+.ordergo-install-btn {
+  display: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* Desktop Navbar Install Button */
+.desktop-install-btn {
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+  color: #FFFFFF !important;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(255, 102, 0, 0.25);
+  transition: all var(--transition-fast);
+}
+
+.desktop-install-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(255, 102, 0, 0.35);
+  filter: brightness(1.05);
+}
+
+/* Mobile Header Action Install Pill */
+.mobile-install-pill {
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
+  color: #FFFFFF;
+  border: none;
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(255, 102, 0, 0.3);
+  white-space: nowrap;
+  transition: all var(--transition-fast);
+}
+
+.mobile-install-pill:active {
+  transform: scale(0.96);
+}
+
+/* Hero Section Install Button */
+.btn-outline-install {
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  color: var(--accent-primary) !important;
+  border: 2px solid var(--accent-primary);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  transition: all var(--transition-fast);
+}
+
+.btn-outline-install:hover {
+  background: var(--accent-primary);
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 102, 0, 0.25);
+}
+
+/* Hide install buttons automatically when running as installed standalone app */
+@media all and (display-mode: standalone) {
+  .ordergo-install-btn {
+    display: none !important;
+  }
+}
+

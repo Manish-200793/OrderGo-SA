@@ -9,7 +9,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <div class="container navbar-inner">
     <!-- Brand Logo -->
     <a href="<?= ROOT_PATH ?>/index.php" class="navbar-logo">
-      <i data-lucide="utensils" style="width: 26px; height: 26px; color: var(--accent-primary);"></i>
+      <img src="<?= ROOT_PATH ?>/assets/images/app-logo.png" alt="OrderGo Logo" style="width: 28px; height: 28px; border-radius: 50%; object-fit: contain;">
       <span>Order<strong>Go</strong></span>
     </a>
 
@@ -59,6 +59,12 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
         <i data-lucide="moon" class="theme-icon-moon" style="width: 16px; height: 16px; display: none;"></i>
       </button>
 
+      <!-- Install App Button (Desktop) -->
+      <button class="ordergo-install-btn desktop-install-btn" onclick="triggerOrderGoInstall()" title="Install OrderGo to Desktop" style="display: none;">
+        <i data-lucide="download" style="width: 15px; height: 15px;"></i>
+        <span>Install App</span>
+      </button>
+
       <!-- Auth Section -->
       <?php if ($user): ?>
         <?php if ($user['role'] === 'staff'): ?>
@@ -92,8 +98,12 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
       <?php endif; ?>
     </div>
 
-    <!-- Mobile Header Actions (Theme Toggle for Phone View) -->
+    <!-- Mobile Header Actions (Theme Toggle & Install for Phone View) -->
     <div class="mobile-header-actions">
+      <button class="ordergo-install-btn mobile-install-pill" onclick="triggerOrderGoInstall()" title="Install OrderGo App" style="display: none;">
+        <i data-lucide="download" style="width: 14px; height: 14px;"></i>
+        <span>Install App</span>
+      </button>
       <button class="mobile-theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode" aria-label="Toggle Theme">
         <i data-lucide="sun" class="theme-icon-sun" style="width: 18px; height: 18px; display: none;"></i>
         <i data-lucide="moon" class="theme-icon-moon" style="width: 18px; height: 18px; display: none;"></i>

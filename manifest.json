@@ -1,0 +1,34 @@
+{
+  "id": "ordergo-canteen-app",
+  "name": "OrderGo - Smart Canteen",
+  "short_name": "OrderGo",
+  "description": "Skip the queue, order meals directly from your device, and pick up when ready.",
+  "start_url": "index.php",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "window-controls-overlay", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#ff6600",
+  "categories": ["food", "lifestyle", "shopping"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

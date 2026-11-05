@@ -56,6 +56,9 @@ require __DIR__ . '/includes/header.php';
             </a>
             <a href="<?= ROOT_PATH ?>/orders.php" class="btn btn-secondary btn-lg">My Orders</a>
           <?php endif; ?>
+          <button class="ordergo-install-btn hero-install-btn btn btn-outline-install btn-lg" onclick="triggerOrderGoInstall()" style="display: none;" title="Install OrderGo as an App">
+            <i data-lucide="download"></i> <span>Install App</span>
+          </button>
         </div>
         <div class="hero-stats">
           <div class="hero-stat">
