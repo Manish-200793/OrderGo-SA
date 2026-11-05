@@ -22,12 +22,12 @@ const Cart = {
 
   addItem(item) {
     const items = this.getItems();
-    const existing = items.find(i => i.item_id === item.item_id);
+    const existing = items.find(i => parseInt(i.item_id) === parseInt(item.item_id));
     if (existing) {
       existing.quantity += 1;
     } else {
       items.push({
-        item_id: item.item_id,
+        item_id: parseInt(item.item_id),
         name: item.name,
         price: parseFloat(item.price),
         image_url: item.image_url,
@@ -36,6 +36,27 @@ const Cart = {
     }
     this.saveItems(items);
     this.showToast(`Added ${item.name} to cart!`, 'success');
+  },
+
+  addItems(newItems) {
+    if (!Array.isArray(newItems) || newItems.length === 0) return;
+    const items = this.getItems();
+    newItems.forEach(item => {
+      const existing = items.find(i => parseInt(i.item_id) === parseInt(item.item_id));
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        items.push({
+          item_id: parseInt(item.item_id),
+          name: item.name,
+          price: parseFloat(item.price),
+          image_url: item.image_url,
+          quantity: 1
+        });
+      }
+    });
+    this.saveItems(items);
+    this.showToast(`Added ${newItems.length} items to cart! 🛒`, 'success');
   },
 
   updateQuantity(itemId, quantity) {

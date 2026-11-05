@@ -20,7 +20,7 @@
 </footer>
 
 <!-- Cart Management -->
-<script src="<?= ROOT_PATH ?>/assets/js/cart.js"></script>
+<script src="<?= ROOT_PATH ?>/assets/js/cart.js?v=<?= file_exists(__DIR__ . '/../assets/js/cart.js') ? filemtime(__DIR__ . '/../assets/js/cart.js') : time() ?>"></script>
 
 <!-- Lucide Icons Initialization -->
 <script>

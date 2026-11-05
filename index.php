@@ -315,8 +315,7 @@ require __DIR__ . '/includes/header.php';
         const spent = bestCombo.total;
         
         window.lastRouletteItems = combo.map(i => i.item_id);
-
-        const comboJson = JSON.stringify(combo).replace(/"/g, '&quot;');
+        window.currentSurpriseCombo = combo;
 
         resultDiv.innerHTML = `
           <div class="glass-card" style="padding: 1rem; border: 1.5px solid var(--accent-primary); border-radius: var(--radius-lg);">
@@ -328,7 +327,7 @@ require __DIR__ . '/includes/header.php';
               <span>Total Spent:</span>
               <span style="color: var(--accent-primary);">₹${spent.toFixed(0)}</span>
             </div>
-            <button class="btn btn-primary btn-sm w-full" style="width: 100%; margin-top: 0.75rem; font-weight: 700;" onclick="addSurpriseComboToCart(${comboJson})">
+            <button class="btn btn-primary btn-sm w-full" style="width: 100%; margin-top: 0.75rem; font-weight: 700;" onclick="addCurrentSurpriseComboToCart()">
               Add Combo to Cart 🛒
             </button>
           </div>
@@ -336,18 +335,32 @@ require __DIR__ . '/includes/header.php';
       }, 400);
     }
 
-    function addSurpriseComboToCart(combo) {
-      if (Array.isArray(combo) && window.Cart) {
-        combo.forEach(item => {
-          Cart.addItem({
-            item_id: parseInt(item.item_id),
-            name: item.name,
-            price: parseFloat(item.price),
-            image_url: item.image_url
-          });
-        });
-        closeSurpriseModal();
+    function addCurrentSurpriseComboToCart() {
+      const combo = window.currentSurpriseCombo;
+      if (Array.isArray(combo) && combo.length > 0) {
+        if (typeof Cart !== 'undefined') {
+          if (typeof Cart.addItems === 'function') {
+            Cart.addItems(combo);
+          } else {
+            combo.forEach(item => {
+              Cart.addItem({
+                item_id: parseInt(item.item_id),
+                name: item.name,
+                price: parseFloat(item.price),
+                image_url: item.image_url
+              });
+            });
+          }
+          closeSurpriseModal();
+        } else {
+          console.error('Cart object is not available.');
+        }
       }
+    }
+
+    function addSurpriseComboToCart(combo) {
+      if (combo) window.currentSurpriseCombo = combo;
+      addCurrentSurpriseComboToCart();
     }
   </script>
 <?php endif; ?>
