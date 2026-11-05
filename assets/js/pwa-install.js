@@ -8,12 +8,13 @@
   function updateInstallButtons() {
     const buttons = document.querySelectorAll('.ordergo-install-btn');
     if (isStandalone) {
-      buttons.forEach(b => b.style.display = 'none');
-      return;
-    }
-
-    if (window.deferredOrderGoPrompt) {
-      buttons.forEach(b => b.style.display = 'inline-flex');
+      buttons.forEach(b => {
+        b.style.setProperty('display', 'none', 'important');
+      });
+    } else {
+      buttons.forEach(b => {
+        b.style.display = 'inline-flex';
+      });
     }
   }
 
@@ -25,15 +26,20 @@
       try {
         const choice = await window.deferredOrderGoPrompt.userChoice;
         if (choice.outcome === 'accepted') {
-          document.querySelectorAll('.ordergo-install-btn').forEach(b => b.style.display = 'none');
+          document.querySelectorAll('.ordergo-install-btn').forEach(b => {
+            b.style.setProperty('display', 'none', 'important');
+          });
         }
       } catch (err) {
         console.warn('Install prompt error:', err);
       }
       window.deferredOrderGoPrompt = null;
     } else {
-      // On desktop Chrome/Edge if already available or installed
-      console.log('Install prompt not currently deferred or already installed.');
+      if (typeof showToast === 'function') {
+        showToast('To install on desktop, click the Install icon (📥) on the right of your browser address bar!', 'info');
+      } else {
+        alert('To install on desktop, click the Install icon (📥) on the right of your browser address bar!');
+      }
     }
   };
 
@@ -42,14 +48,15 @@
 
   // App successfully installed
   window.addEventListener('appinstalled', () => {
-    document.querySelectorAll('.ordergo-install-btn').forEach(b => b.style.display = 'none');
+    document.querySelectorAll('.ordergo-install-btn').forEach(b => {
+      b.style.setProperty('display', 'none', 'important');
+    });
     window.deferredOrderGoPrompt = null;
   });
 
   // Initial check on DOMContentLoaded
   document.addEventListener('DOMContentLoaded', () => {
     updateInstallButtons();
-    // Re-check after Lucide renders icons
     if (window.lucide) {
       window.lucide.createIcons();
     }

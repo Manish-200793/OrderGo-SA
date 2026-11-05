@@ -9,7 +9,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <div class="container navbar-inner">
     <!-- Brand Logo -->
     <a href="<?= ROOT_PATH ?>/index.php" class="navbar-logo">
-      <img src="<?= ROOT_PATH ?>/assets/images/app-logo.png" alt="OrderGo Logo" style="width: 28px; height: 28px; border-radius: 50%; object-fit: contain;">
+      <img src="<?= ROOT_PATH ?>/assets/images/app-logo.png?v=<?= time() ?>" alt="OrderGo Logo" style="width: 30px; height: 30px; border-radius: 50%; object-fit: contain; box-shadow: 0 1px 3px rgba(0,0,0,0.15);">
       <span>Order<strong>Go</strong></span>
     </a>
 
@@ -60,7 +60,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
       </button>
 
       <!-- Install App Button (Desktop) -->
-      <button class="ordergo-install-btn desktop-install-btn" onclick="triggerOrderGoInstall()" title="Install OrderGo to Desktop" style="display: none;">
+      <button class="ordergo-install-btn desktop-install-btn" onclick="triggerOrderGoInstall()" title="Install OrderGo to Desktop">
         <i data-lucide="download" style="width: 15px; height: 15px;"></i>
         <span>Install App</span>
       </button>
@@ -100,7 +100,7 @@ $currentScript = basename($_SERVER['SCRIPT_NAME'] ?? '');
 
     <!-- Mobile Header Actions (Theme Toggle & Install for Phone View) -->
     <div class="mobile-header-actions">
-      <button class="ordergo-install-btn mobile-install-pill" onclick="triggerOrderGoInstall()" title="Install OrderGo App" style="display: none;">
+      <button class="ordergo-install-btn mobile-install-pill" onclick="triggerOrderGoInstall()" title="Install OrderGo App">
         <i data-lucide="download" style="width: 14px; height: 14px;"></i>
         <span>Install App</span>
       </button>

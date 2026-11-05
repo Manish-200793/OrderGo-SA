@@ -798,13 +798,16 @@ input, select, textarea, button {
    OrderGo PWA Native Install Buttons
    ========================================================================== */
 .ordergo-install-btn {
-  display: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   user-select: none;
 }
 
 /* Desktop Navbar Install Button */
 .desktop-install-btn {
+  display: inline-flex;
   align-items: center;
   gap: 6px;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
@@ -826,6 +829,7 @@ input, select, textarea, button {
 
 /* Mobile Header Action Install Pill */
 .mobile-install-pill {
+  display: inline-flex;
   align-items: center;
   gap: 5px;
   background: linear-gradient(135deg, var(--accent-primary), var(--accent-primary-hover));
@@ -846,6 +850,7 @@ input, select, textarea, button {
 
 /* Hero Section Install Button */
 .btn-outline-install {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
   background: var(--bg-card);

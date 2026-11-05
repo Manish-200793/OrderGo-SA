@@ -32,7 +32,7 @@ $currUser = current_user();
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   
   <!-- Core Design System -->
-  <link rel="stylesheet" href="<?= ROOT_PATH ?>/assets/css/main.css?v=<?= file_exists(__DIR__ . '/../assets/css/main.css') ? filemtime(__DIR__ . '/../assets/css/main.css') : time() ?>">
+  <link rel="stylesheet" href="<?= ROOT_PATH ?>/assets/css/main.css?v=<?= time() ?>">
   
   <?php if (!empty($extraCss)): ?>
     <?php foreach ((array)$extraCss as $cssFile): 
@@ -78,7 +78,7 @@ $currUser = current_user();
       });
     }
   </script>
-  <script src="<?= ROOT_PATH ?>/assets/js/pwa-install.js" defer></script>
+  <script src="<?= ROOT_PATH ?>/assets/js/pwa-install.js?v=<?= time() ?>" defer></script>
 </head>
 <body>
 <?php require __DIR__ . '/navbar.php'; ?>
