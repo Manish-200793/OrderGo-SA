@@ -46,8 +46,20 @@ require __DIR__ . '/includes/header.php';
 <!-- Official Razorpay Standard Checkout SDK -->
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 
-<div class="page container" style="display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: 2rem 1rem;">
-  <div class="glass-card" style="width: 100%; max-width: 490px; padding: 2rem 1.75rem; text-align: center; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); position: relative;">
+<style>
+  .payment-page-wrapper { display: flex; justify-content: center; align-items: center; min-height: 80vh; padding: calc(var(--navbar-height) + var(--space-lg)) 1rem 2rem; }
+  .payment-card { width: 100%; max-width: 490px; padding: 2rem 1.75rem; text-align: center; border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); position: relative; }
+  .payment-tabs { display: flex; background: var(--bg-tertiary, rgba(255,255,255,0.04)); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 4px; margin-bottom: 1.5rem; gap: 4px; }
+  @media (max-width: 640px) {
+    .payment-page-wrapper { align-items: flex-start; padding: calc(var(--navbar-height) + var(--space-md)) 0.75rem calc(65px + var(--space-xl)); }
+    .payment-card { padding: 1.5rem 1rem; }
+    .payment-tabs .btn { white-space: normal; line-height: 1.25; padding: 0.55rem 0.5rem; font-size: 0.78rem; }
+    .payment-card .btn-lg, .payment-card .btn-secondary { white-space: normal; text-align: center; line-height: 1.3; }
+  }
+</style>
+
+<div class="page container payment-page-wrapper">
+  <div class="glass-card payment-card">
     
     <!-- Header -->
     <div style="display: inline-flex; align-items: center; justify-content: center; width: 60px; height: 60px; border-radius: 50%; background: var(--accent-tint); color: var(--accent-primary); margin-bottom: 1rem;">
@@ -75,7 +87,7 @@ require __DIR__ . '/includes/header.php';
     </div>
 
     <!-- Mode Toggle Tabs -->
-    <div style="display: flex; background: var(--bg-tertiary, rgba(255,255,255,0.04)); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 4px; margin-bottom: 1.5rem; gap: 4px;">
+    <div class="payment-tabs">
       <button type="button" id="tab-btn-upi" class="btn btn-sm" style="flex: 1; border-radius: 8px; background: var(--accent-primary); color: #fff; font-weight: 700; transition: all 0.2s;" onclick="switchPaymentTab('upi')">
         <i data-lucide="smartphone" style="width: 14px; height: 14px; vertical-align: middle;"></i> Instant UPI & QR
       </button>

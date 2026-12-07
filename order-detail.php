@@ -83,7 +83,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 
   <!-- Status Tracker -->
-  <div class="glass-card" style="padding: 2rem; margin-bottom: 2rem;">
+  <div class="glass-card status-tracker-card" style="padding: 2rem; margin-bottom: 2rem;">
     <div class="status-tracker">
       <div class="status-steps">
         <!-- Line 1 -->
@@ -322,7 +322,7 @@ require __DIR__ . '/includes/header.php';
       <?php endforeach; ?>
     </div>
 
-    <div style="border-top: 1px solid var(--border-subtle); margin-top: 1rem; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+    <div style="border-top: 1px solid var(--border-subtle); margin-top: 1rem; padding-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
       <div>
         <span style="font-size: 0.85rem; color: var(--text-muted);">Payment: <strong><?= strtoupper($order['payment_method']) ?></strong> (<?= ucfirst($order['payment_status']) ?>)</span>
       </div>

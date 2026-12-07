@@ -504,3 +504,97 @@
   flex-wrap: wrap;
 }
 
+
+
+/* ============================================
+   Mobile / Phone Orientation Fixes
+   Only targets screens 640px and below (phones)
+   Desktop & tablet layouts remain untouched.
+   ============================================ */
+@media (max-width: 640px) {
+  .status-tracker-card {
+    padding: 1.25rem 0.75rem !important;
+    margin-bottom: 1.5rem !important;
+  }
+
+  .status-tracker {
+    padding: var(--space-sm) 0;
+  }
+
+  .status-dot {
+    width: 38px;
+    height: 38px;
+  }
+
+  .status-dot svg,
+  .status-dot i {
+    width: 18px;
+    height: 18px;
+  }
+
+  .status-line {
+    top: 19px;
+  }
+
+  .status-label {
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+
+  .qr-container {
+    padding: 1.5rem 1rem;
+    margin: var(--space-lg) 0;
+  }
+
+  .qr-code-box {
+    padding: 12px;
+    max-width: 100%;
+  }
+
+  .qr-code-box img,
+  .qr-code-box canvas {
+    max-width: 100%;
+    height: auto !important;
+  }
+
+  .kitchen-wait-card {
+    padding: 1.75rem 1rem;
+    margin: var(--space-lg) 0;
+  }
+
+  .wait-title {
+    font-size: 1.3rem;
+  }
+
+  .wait-unlock-hint {
+    padding: 0.85rem 1rem;
+  }
+
+  .pickup-success-card {
+    padding: 1.75rem 1rem;
+    margin: var(--space-lg) 0;
+  }
+
+  .pickup-success-title {
+    font-size: 1.35rem;
+  }
+
+  .pickup-success-meta {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.35rem 0.6rem;
+    padding: 0.6rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  .pickup-success-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .pickup-success-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
