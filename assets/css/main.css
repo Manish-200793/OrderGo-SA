@@ -616,6 +616,19 @@ input, select, textarea, button {
   flex-direction: column;
   gap: var(--space-sm);
 }
+@media (max-width: 768px) {
+  #toast-container {
+    bottom: calc(65px + 0.75rem);
+    right: var(--space-md);
+    left: var(--space-md);
+  }
+  .toast {
+    min-width: unset;
+    width: 100%;
+    font-size: var(--font-size-xs);
+  }
+}
+
 
 .toast {
   background: var(--bg-card);
