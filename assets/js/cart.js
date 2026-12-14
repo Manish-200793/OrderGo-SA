@@ -57,7 +57,7 @@ const Cart = {
   },
 
   _apiEndpoint(action = '') {
-    const path = action ? `cart.php?action=${encodeURIComponent(action)}` : 'cart.php';
+    const path = action ? `cart_sync.php?action=${encodeURIComponent(action)}` : 'cart_sync.php';
     return typeof apiUrl === 'function' ? apiUrl(path) : `/api/${path}`;
   },
 
