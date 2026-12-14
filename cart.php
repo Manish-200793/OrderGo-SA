@@ -145,7 +145,7 @@ async function handleCheckout() {
   btn.textContent = 'Processing Order...';
 
   try {
-    const url = typeof apiUrl === 'function' ? apiUrl('orders.php') : '/api/orders.php';
+    const url = typeof apiUrl === 'function' ? apiUrl('orders_api.php') : '/api/orders_api.php';
     const res = await fetch(url, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },

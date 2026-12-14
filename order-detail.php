@@ -552,7 +552,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let currentStatus = '<?= $order['status'] ?>';
     const pollTimer = setInterval(async () => {
       try {
-        const url = typeof apiUrl === 'function' ? apiUrl('orders.php?action=get_status&id=<?= $order['order_id'] ?>') : '/api/orders.php?action=get_status&id=<?= $order['order_id'] ?>';
+        const url = typeof apiUrl === 'function' ? apiUrl('orders_api.php?action=get_status&id=<?= $order['order_id'] ?>') : '/api/orders_api.php?action=get_status&id=<?= $order['order_id'] ?>';
         const res = await fetch(url);
         const data = await res.json();
         if (!data || !data.status) return;

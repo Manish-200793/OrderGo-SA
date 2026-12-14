@@ -173,8 +173,8 @@ require __DIR__ . '/includes/header.php';
     syncInFlight = true;
     try {
       const endpoint = typeof apiUrl === 'function'
-        ? apiUrl('orders.php?action=list&tab=' + encodeURIComponent(currentTab))
-        : '/api/orders.php?action=list&tab=' + encodeURIComponent(currentTab);
+        ? apiUrl('orders_api.php?action=list&tab=' + encodeURIComponent(currentTab))
+        : '/api/orders_api.php?action=list&tab=' + encodeURIComponent(currentTab);
       const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
       if (!res.ok) return;
       const data = await res.json();
