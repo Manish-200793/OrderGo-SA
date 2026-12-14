@@ -180,6 +180,7 @@ async function handleCheckout() {
 
 document.addEventListener('DOMContentLoaded', () => {
   renderCart();
+  window.addEventListener('cart-updated', renderCart);
 });
 </script>
 

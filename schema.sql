@@ -106,6 +106,18 @@ CREATE TABLE IF NOT EXISTS odg_password_resets (
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
+-- Cross-Device Synchronized User Cart
+CREATE TABLE IF NOT EXISTS odg_cart_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  user_id INT NOT NULL,
+  item_id INT NOT NULL,
+  quantity INT NOT NULL DEFAULT 1,
+  updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  UNIQUE KEY uniq_odg_cart_user_item (user_id, item_id),
+  FOREIGN KEY (user_id) REFERENCES odg_users(user_id) ON DELETE CASCADE,
+  FOREIGN KEY (item_id) REFERENCES odg_menu_items(item_id) ON DELETE CASCADE
+);
+
 -- Indexes
 CREATE INDEX idx_odg_orders_user ON odg_orders(user_id);
 CREATE INDEX idx_odg_orders_status ON odg_orders(status);

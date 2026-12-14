@@ -62,7 +62,7 @@ require __DIR__ . '/includes/header.php';
   </div>
 
   <!-- Orders List -->
-  <div class="orders-list">
+  <div class="orders-list" id="orders-list-container">
     <?php if (empty($orders)): ?>
       <div class="glass-card empty-state" style="padding: 4rem 2rem;">
         <i data-lucide="inbox" style="width: 56px; height: 56px; margin: 0 auto 1rem; color: var(--text-muted); opacity: 0.4;"></i>
@@ -99,5 +99,112 @@ require __DIR__ . '/includes/header.php';
     <?php endif; ?>
   </div>
 </div>
+
+<script>
+(function() {
+  const currentTab = <?= json_encode($tab === 'past' ? 'past' : 'active') ?>;
+  const container = document.getElementById('orders-list-container');
+  if (!container) return;
+
+  let lastSignature = <?= json_encode(implode('|', array_map(
+    static fn(array $o): string => "{$o['order_id']}:{$o['status']}:{$o['payment_status']}:{$o['updated_at']}",
+    $orders
+  ))) ?>;
+  let syncInFlight = false;
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderOrders(orders) {
+    if (!Array.isArray(orders) || orders.length === 0) {
+      const emptyTitle = currentTab === 'active' ? 'No Active Orders' : 'No Past Orders';
+      const emptyMsg = currentTab === 'active'
+        ? "You don't have any meals cooking right now."
+        : "You haven't completed any orders yet.";
+      container.innerHTML = `
+        <div class="glass-card empty-state" style="padding: 4rem 2rem;">
+          <i data-lucide="inbox" style="width: 56px; height: 56px; margin: 0 auto 1rem; color: var(--text-muted); opacity: 0.4;"></i>
+          <h3>${emptyTitle}</h3>
+          <p style="margin-bottom: 1.5rem;">${emptyMsg}</p>
+          <a href="<?= ROOT_PATH ?>/menu.php" class="btn btn-primary btn-sm">Order Food Now</a>
+        </div>
+      `;
+    } else {
+      container.innerHTML = orders.map(order => {
+        const actionLabel = order.status === 'completed'
+          ? 'View Details <i data-lucide="check"></i>'
+          : 'Track & QR <i data-lucide="arrow-right"></i>';
+        return `
+          <div class="glass-card order-card" onclick="window.location.href='order-detail.php?id=${encodeURIComponent(order.order_id)}'" style="cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 1rem;">
+            <div class="order-card-info" style="flex: 1; min-width: 200px;">
+              <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 4px; flex-wrap: wrap;">
+                <span class="order-card-id">#${escapeHtml(order.short_id)}</span>
+                ${order.status_badge_html || ''}
+              </div>
+              <span class="order-card-meta">${escapeHtml(order.created_label)}</span>
+              <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.5rem;">
+                ${escapeHtml(order.items_summary)}
+              </div>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.5rem; flex-shrink: 0;">
+              <span class="order-card-price">${escapeHtml(order.price_label)}</span>
+              <span class="btn btn-secondary btn-sm" style="pointer-events: none;">
+                ${actionLabel}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    if (window.lucide) {
+      window.lucide.createIcons();
+    }
+  }
+
+  async function syncOrders() {
+    if (syncInFlight) return;
+    syncInFlight = true;
+    try {
+      const endpoint = typeof apiUrl === 'function'
+        ? apiUrl('orders.php?action=list&tab=' + encodeURIComponent(currentTab))
+        : '/api/orders.php?action=list&tab=' + encodeURIComponent(currentTab);
+      const res = await fetch(endpoint, { method: 'GET', cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!data || !data.success || !Array.isArray(data.orders)) return;
+
+      const sig = data.orders
+        .map(o => `${o.order_id}:${o.status}:${o.payment_status}:${o.updated_at}`)
+        .join('|');
+      if (sig !== lastSignature) {
+        lastSignature = sig;
+        renderOrders(data.orders);
+      }
+    } catch (e) {
+      // Ignore transient network failures
+    } finally {
+      syncInFlight = false;
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') syncOrders();
+  });
+  window.addEventListener('focus', syncOrders);
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) syncOrders();
+  });
+  setInterval(() => {
+    if (document.visibilityState === 'visible') syncOrders();
+  }, 4000);
+})();
+</script>
 
 <?php require __DIR__ . '/includes/footer.php'; ?>

@@ -117,6 +117,17 @@ try {
       expires_at DATETIME NOT NULL,
       created_at DATETIME DEFAULT CURRENT_TIMESTAMP
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+    CREATE TABLE IF NOT EXISTS odg_cart_items (
+      id INT AUTO_INCREMENT PRIMARY KEY,
+      user_id INT NOT NULL,
+      item_id INT NOT NULL,
+      quantity INT NOT NULL DEFAULT 1,
+      updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+      UNIQUE KEY uniq_odg_cart_user_item (user_id, item_id),
+      FOREIGN KEY (user_id) REFERENCES odg_users(user_id) ON DELETE CASCADE,
+      FOREIGN KEY (item_id) REFERENCES odg_menu_items(item_id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
     ";
 
     $db->exec($sql);

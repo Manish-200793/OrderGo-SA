@@ -2,7 +2,7 @@
  * OrderGo Service Worker
  * Enables PWA installability, background sync readiness, and network-first handling.
  */
-const CACHE_NAME = 'ordergo-cache-v1';
+const CACHE_NAME = 'ordergo-cache-v2';
 const PRECACHE_ASSETS = [
   './assets/css/main.css',
   './assets/images/app-logo.png',
@@ -40,10 +40,19 @@ self.addEventListener('activate', (event) => {
   );
 });
 
-// Network-first strategy: always fetch live data, fallback to cache if offline
+// Network-first for static assets; bypass SW completely for dynamic PHP/API routes
 self.addEventListener('fetch', (event) => {
   // Only handle GET requests and http/https schemes
   if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+    return;
+  }
+
+  const reqUrl = new URL(event.request.url);
+  if (
+    event.request.mode === 'navigate' ||
+    reqUrl.pathname.includes('/api/') ||
+    reqUrl.pathname.endsWith('.php')
+  ) {
     return;
   }
 

@@ -106,6 +106,9 @@ try {
         $tInsert->execute([$txnId, $orderId, $order['total_price'], $razorpayPaymentId]);
     }
 
+    // Clear the user's server-side cart once payment is confirmed
+    clear_user_cart($db, (int)$user['user_id']);
+
     $db->commit();
 
     json_response([

@@ -8,6 +8,9 @@ require_once __DIR__ . '/auth.php';
 
 $pageTitle = isset($pageTitle) ? htmlspecialchars($pageTitle) . ' | ' . APP_NAME : APP_NAME . ' - ' . APP_TAGLINE;
 $currUser = current_user();
+if ($currUser) {
+    send_no_cache_headers();
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -55,6 +58,7 @@ $currUser = current_user();
 
     window.ORDERGO_ROOT_PATH = '<?= ROOT_PATH ?>';
     window.ORDERGO_BASE_URL  = '<?= BASE_URL ?>';
+    window.ORDERGO_USER_ID   = <?= $currUser ? (int)$currUser['user_id'] : 'null' ?>;
 
     function apiUrl(endpoint) {
       const root = window.ORDERGO_ROOT_PATH || '';

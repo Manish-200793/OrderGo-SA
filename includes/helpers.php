@@ -22,11 +22,46 @@ function generate_txn_id(): string {
     return 'TXN-' . strtoupper(dechex(time())) . strtoupper(bin2hex(random_bytes(2)));
 }
 
+function send_no_cache_headers(): void {
+    if (!headers_sent()) {
+        header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+        header('Pragma: no-cache');
+        header('Expires: Thu, 01 Jan 1970 00:00:00 GMT');
+    }
+}
+
 function json_response($data, int $statusCode = 200): void {
     http_response_code($statusCode);
+    send_no_cache_headers();
     header('Content-Type: application/json; charset=utf-8');
     echo json_encode($data);
     exit;
+}
+
+function ensure_cart_table(PDO $db): void {
+    static $ensured = false;
+    if ($ensured) {
+        return;
+    }
+    $db->exec("
+        CREATE TABLE IF NOT EXISTS odg_cart_items (
+          id INT AUTO_INCREMENT PRIMARY KEY,
+          user_id INT NOT NULL,
+          item_id INT NOT NULL,
+          quantity INT NOT NULL DEFAULT 1,
+          updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+          UNIQUE KEY uniq_odg_cart_user_item (user_id, item_id),
+          FOREIGN KEY (user_id) REFERENCES odg_users(user_id) ON DELETE CASCADE,
+          FOREIGN KEY (item_id) REFERENCES odg_menu_items(item_id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
+    ");
+    $ensured = true;
+}
+
+function clear_user_cart(PDO $db, int $userId): void {
+    ensure_cart_table($db);
+    $stmt = $db->prepare("DELETE FROM odg_cart_items WHERE user_id = ?");
+    $stmt->execute([$userId]);
 }
 
 function get_image_url(?string $path): string {

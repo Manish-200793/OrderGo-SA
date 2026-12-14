@@ -8,11 +8,58 @@ require_once __DIR__ . '/../config/database.php';
 require_once __DIR__ . '/../includes/helpers.php';
 require_once __DIR__ . '/../includes/auth.php';
 
+send_no_cache_headers();
 header('Content-Type: application/json; charset=utf-8');
 
 $db = get_db();
 $method = $_SERVER['REQUEST_METHOD'];
 $action = $_GET['action'] ?? '';
+
+// 0. LIST USER ORDERS (Live Order History Sync)
+if ($method === 'GET' && $action === 'list') {
+    require_login();
+    $user = current_user();
+    $tab = ($_GET['tab'] ?? 'active') === 'past' ? 'past' : 'active';
+    $statusesSql = $tab === 'past'
+        ? "('completed', 'cancelled')"
+        : "('pending', 'preparing', 'ready')";
+
+    $stmt = $db->prepare("
+        SELECT order_id, total_price, status, payment_method, payment_status, pickup_type, created_at, updated_at
+        FROM odg_orders
+        WHERE user_id = ? AND status IN {$statusesSql}
+        ORDER BY created_at DESC
+    ");
+    $stmt->execute([(int)$user['user_id']]);
+    $orders = $stmt->fetchAll();
+
+    $iStmt = $db->prepare("
+        SELECT oi.item_id, oi.quantity, oi.price_at_order, mi.name, mi.image_url
+        FROM odg_order_items oi
+        JOIN odg_menu_items mi ON oi.item_id = mi.item_id
+        WHERE oi.order_id = ?
+    ");
+
+    foreach ($orders as &$ord) {
+        $iStmt->execute([$ord['order_id']]);
+        $items = $iStmt->fetchAll();
+        $ord['short_id'] = substr($ord['order_id'], -6);
+        $ord['created_label'] = date('D, M j, Y • g:i A', strtotime($ord['created_at']));
+        $ord['price_label'] = format_price($ord['total_price']);
+        $ord['status_badge_html'] = render_status_badge($ord['status']);
+        $ord['items_summary'] = implode(', ', array_map(
+            static fn(array $i): string => "{$i['quantity']}x {$i['name']}",
+            $items
+        ));
+    }
+    unset($ord);
+
+    json_response([
+        'success' => true,
+        'tab'     => $tab,
+        'orders'  => $orders,
+    ]);
+}
 
 // 1. GET STATUS
 if ($method === 'GET' && $action === 'get_status') {
@@ -41,7 +88,7 @@ if ($method === 'POST' && $action === 'pay') {
         json_response(['success' => false, 'error' => 'Order not found'], 404);
     }
 
-    if ($order['user_id'] !== $user['user_id'] && $user['role'] !== 'admin' && $user['role'] !== 'staff') {
+    if ((int)$order['user_id'] !== (int)$user['user_id'] && $user['role'] !== 'admin' && $user['role'] !== 'staff') {
         json_response(['success' => false, 'error' => 'Unauthorized'], 403);
     }
 
@@ -49,6 +96,7 @@ if ($method === 'POST' && $action === 'pay') {
        ->execute([$orderId]);
     $db->prepare("UPDATE odg_transactions SET status = 'success' WHERE order_id = ?")
        ->execute([$orderId]);
+    clear_user_cart($db, (int)$order['user_id']);
 
     json_response(['success' => true, 'message' => 'Payment verified successfully']);
 }
@@ -148,6 +196,10 @@ if ($method === 'POST') {
         $txnId = generate_txn_id();
         $tStmt = $db->prepare("INSERT INTO odg_transactions (transaction_id, order_id, payment_method, amount, status) VALUES (?, ?, ?, ?, ?)");
         $tStmt->execute([$txnId, $orderId, $paymentMethod, $totalPrice, $paymentStatus]);
+
+        if ($paymentMethod === 'cash') {
+            clear_user_cart($db, (int)$userId);
+        }
 
         $db->commit();
 

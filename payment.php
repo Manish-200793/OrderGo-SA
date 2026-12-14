@@ -218,7 +218,11 @@ async function confirmUpiPayment() {
 
     const data = await res.json();
     if (data.success) {
-      localStorage.removeItem('ordergo_cart');
+      if (window.Cart && typeof Cart.clearLocal === 'function') {
+        Cart.clearLocal();
+      } else {
+        localStorage.removeItem('ordergo_cart');
+      }
       window.location.href = '<?= ROOT_PATH ?>/order-detail.php?id=' + encodeURIComponent(orderDetails.order_id);
     } else {
       alert(data.error || 'Payment confirmation failed');
@@ -277,7 +281,11 @@ function launchRazorpay() {
 
         const data = await verifyRes.json();
         if (data.success) {
-          localStorage.removeItem('ordergo_cart');
+          if (window.Cart && typeof Cart.clearLocal === 'function') {
+            Cart.clearLocal();
+          } else {
+            localStorage.removeItem('ordergo_cart');
+          }
           window.location.href = '<?= ROOT_PATH ?>/order-detail.php?id=' + encodeURIComponent(orderDetails.order_id);
         } else {
           alert(data.error || 'Signature verification failed.');
